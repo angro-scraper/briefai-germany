@@ -31,7 +31,15 @@ test('desktop fallback copies only the public guide link after a click', async (
   assert.equal(status.textContent, 'Copied.');
 });
 
-for (const [page, guide] of [['en/index.html', '/read-german-official-letter/'], ['de/index.html', '/deutschen-brief-verstehen/']]) {
+for (const [page, guide] of [
+  ['en/index.html', '/read-german-official-letter/'],
+  ['de/index.html', '/deutschen-brief-verstehen/'],
+  ['nemskoto-sluzhebno-pismo/index.html', '/nemskoto-sluzhebno-pismo/'],
+  ['rossiyskoe-nemetskoe-pismo/index.html', '/rossiyskoe-nemetskoe-pismo/'],
+  ['scrisoare-oficiala-germana/index.html', '/scrisoare-oficiala-germana/'],
+  ['ukrayinske-nimetske-pysmo/index.html', '/ukrayinske-nimetske-pysmo/'],
+  ['almanca-resmi-mektup/index.html', '/almanca-resmi-mektup/'],
+]) {
   test(`${page} offers a voluntary guide share`, () => {
     const html = readFileSync(new URL(`../install-site/${page}`, import.meta.url), 'utf8');
     assert.match(html, /data-guide-share/);

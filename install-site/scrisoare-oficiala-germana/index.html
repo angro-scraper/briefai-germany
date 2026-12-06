@@ -36,8 +36,13 @@
         <h2>5. Ce se poate întâmpla dacă nu răspunzi?</h2><p>Citește cu atenție secțiunea despre consecințe și <em>Rechtsbehelfsbelehrung</em>. Pentru decizii importante, consilierea independentă este utilă.</p>
       </section>
       <section class="card"><h2>Organizează scrisoarea în limba ta</h2><p>BriefAI Germany este un instrument informativ care ajută la structurarea expeditorului, sumei, termenului și pașilor rămași. Nu oferă consultanță juridică; verifică întotdeauna răspunsurile înainte de trimitere.</p><div class="apps"><a class="button" data-analytics-install href="https://apps.apple.com/app/id6794959959" rel="noopener noreferrer">App Store</a><a class="button alt" data-analytics-install href="https://play.google.com/store/apps/details?id=com.briefai.briefai_germany" rel="noopener noreferrer">Google Play</a></div></section>
+      <section class="card"><h2>Cunoașteți pe cineva care a primit o scrisoare oficială?</h2><p>Trimiteți-i acest ghid gratuit. Dumneavoastră alegeți destinatarul; BriefAI nu accesează contactele și nu trimite mesaje automat.</p><button class="button alt" type="button" data-guide-share style="font:inherit;cursor:pointer">Distribuiți ghidul gratuit</button><span id="guide-share-status" role="status" aria-live="polite"></span></section>
       <footer>Actualizat: octombrie 2026 · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html?lang=ro">Confidențialitate</a> · <a href="/terms.html">Termeni de utilizare</a> · <a href="/support.html?lang=ro">Suport</a></footer>
     </main>
+    <script type="module">
+      import {buildGuideShareUrl, setupGuideShare} from '/share-guide.js';
+      setupGuideShare({button:document.querySelector('[data-guide-share]'),status:document.getElementById('guide-share-status'),url:buildGuideShareUrl(location.origin, '/scrisoare-oficiala-germana/'),title:'Scrisoare oficială germană — listă de verificare',text:'Ghid gratuit de la AMIA Technologies. Informații generale, nu consultanță juridică.',copiedMessage:'Linkul ghidului este pregătit. Trimiteți-l doar unei persoane care dorește să îl primească.',manualMessage:'Deschideți și copiați linkul ghidului:'});
+    </script>
     <script type="module" src="/guide-analytics.js"></script>
   </body>
 </html>
