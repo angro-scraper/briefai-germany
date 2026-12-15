@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
+import {resolveGuideSource} from '../install-site/analytics-source.js';
 
 const guide = await readFile(new URL('../install-site/jobcenter-hearing-letter/index.html', import.meta.url), 'utf8');
 const home = await readFile(new URL('../install-site/en/index.html', import.meta.url), 'utf8');
@@ -14,6 +15,7 @@ test('English Jobcenter hearing guide is discoverable and has reciprocal languag
   assert.match(germanGuide, /hreflang="en" href="https:\/\/briefai\.salvesca\.com\/jobcenter-hearing-letter\/"/);
   assert.match(home, /href="\/jobcenter-hearing-letter\/"/);
   assert.match(sitemap, /https:\/\/briefai\.salvesca\.com\/jobcenter-hearing-letter\//);
+  assert.equal(resolveGuideSource('seo_en_jobcenter_hearing', '', 'https://www.google.de/search?q=jobcenter+anhoerung', 'https://briefai.salvesca.com'), 'g_en_jchear_ref_google');
 });
 
 test('guide is bounded, sourced, and links to the official stores', () => {
